@@ -1,0 +1,425 @@
+:root {
+    --impala-black: #09090b;
+    --flannel-red: #991b1b;
+    --sulfur-yellow: #ca8a04;
+    --hunter-green: #14532d;
+    --parchment: #fafaf9;
+    --salt-white: #f8fafc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--impala-black);
+    background-image: 
+        radial-gradient(circle at 50% 20%, #1e1b4b 0%, transparent 70%),
+        linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.95));
+    color: #f4f4f5;
+    font-family: 'Vollkorn', serif;
+    min-height: 100vh;
+    padding: 15px 15px 50px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.sigil-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.background-sigil {
+    width: 95vw;
+    height: 95vw;
+    max-width: 500px;
+    opacity: 0.08;
+    filter: drop-shadow(0 0 10px #7f1d1d);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 480px;
+}
+
+.bunker-tag {
+    display: inline-block;
+    border: 1px solid var(--flannel-red);
+    color: #ef4444;
+    font-family: 'Special Elite', cursive;
+    font-size: 0.65rem;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+    letter-spacing: 1.5px;
+    background: rgba(153, 27, 27, 0.1);
+}
+
+header h1 {
+    font-family: 'Special Elite', cursive;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: #f4f4f5;
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+header .tagline {
+    font-size: 0.85rem;
+    color: #a1a1aa;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- CASSETTE METALLICA DECK --- */
+.deck-container {
+    background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+    border: 2px solid #52525b;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.tape-info {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Special Elite', cursive;
+    font-size: 0.7rem;
+    color: #d4d4d8;
+    margin-bottom: 8px;
+}
+
+#tape-status {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.cassette {
+    height: 50px;
+    background: #09090b;
+    border-radius: 4px;
+    border: 3px solid #3f3f46;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.window {
+    width: 40%;
+    height: 65%;
+    background: #27272a;
+    border: 2px solid #09090b;
+    border-radius: 2px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.spindle {
+    width: 16px;
+    height: 16px;
+    border: 3px dashed #a1a1aa;
+    border-radius: 50%;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* --- THE SALT BARRIER INTERACTIVE ZONE --- */
+.game-board {
+    background: #111113;
+    border-radius: 6px;
+    padding: 6px;
+    border: 1px solid #27272a;
+}
+
+.salt-barrier {
+    border: 3px dashed var(--salt-white);
+    border-radius: 4px;
+    padding: 8px;
+}
+
+.hud {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Special Elite', cursive;
+    font-size: 1.1rem;
+    color: var(--sulfur-yellow);
+    padding-bottom: 6px;
+}
+
+#hunting-ground {
+    width: 100%;
+    height: 240px;
+    background: #040405;
+    border: 2px solid #1c1917;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    touch-action: none;
+}
+
+#tap-prompt {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Special Elite', cursive;
+    font-size: 0.85rem;
+    color: #71717a;
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
+}
+
+/* --- THE TARGET VARIETIES --- */
+.spawn-target {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.target-demon {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ef4444"><path d="M12 2c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l2.79-2.79C10.09 18.66 11.02 19 12 19s1.91-.34 2.45-.98l2.79 2.79c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41l-2.62-2.79C17.26 15.07 18 13.12 18 11c0-4.97-4.03-9-9-9zm-3 8c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>');
+    filter: drop-shadow(0 0 8px #ef4444);
+}
+
+.target-pie {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23f97316"><path d="M12 2C6.479 2 2 6.479 2 12s4.479 10 10 10 10-4.479 10-10S17.521 2 12 2zm0 18c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8l5.3 5.3c.59.59 1.54.59 2.12 0l5.3-5.3c.45.83.7 1.79.7 2.8 0 3.31-2.69 6-6 6zm5.88-10.3l-5.88 5.88-5.88-5.88C6.54 8.54 9.07 7 12 7s5.46 1.54 5.88 2.7z"/></svg>');
+    filter: drop-shadow(0 0 8px #f97316);
+}
+
+.target-leech {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2322c55e"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>');
+    filter: drop-shadow(0 0 8px #22c55e);
+}
+
+#game-feedback {
+    min-height: 40px;
+    font-size: 0.8rem;
+    text-align: center;
+    color: #d4d4d8;
+    margin: 10px 0;
+    font-family: 'Special Elite', cursive;
+}
+
+/* --- FIELD INTEL COMPONENT --- */
+.bestiary-container {
+    background: #1c1917;
+    border: 1px solid #44403c;
+    border-radius: 4px;
+    padding: 10px;
+}
+
+.section-title {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.8rem;
+    color: var(--sulfur-yellow);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.bestiary-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bestiary-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: #e4e4e7;
+}
+
+.mini-icon {
+    width: 16px;
+    height: 16px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.mini-icon.icon-demon { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ef4444"><path d="M12 2c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l2.79-2.79C10.09 18.66 11.02 19 12 19s1.91-.34 2.45-.98l2.79 2.79c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41l-2.62-2.79C17.26 15.07 18 13.12 18 11c0-4.97-4.03-9-9-9zm-3 8c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>'); }
+.mini-icon.icon-pie { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23f97316"><path d="M12 2C6.479 2 2 6.479 2 12s4.479 10 10 10 10-4.479 10-10S17.521 2 12 2zm0 18c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8l5.3 5.3c.59.59 1.54.59 2.12 0l5.3-5.3c.45.83.7 1.79.7 2.8 0 3.31-2.69 6-6 6zm5.88-10.3l-5.88 5.88-5.88-5.88C6.54 8.54 9.07 7 12 7s5.46 1.54 5.88 2.7z"/></svg>'); }
+.mini-icon.icon-leech { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2322c55e"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>'); }
+
+/* --- CONTROLS --- */
+.retro-btn {
+    background: #27272a;
+    color: #f4f4f5;
+    border: 1px solid #52525b;
+    padding: 12px;
+    font-family: 'Special Elite', cursive;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+}
+.retro-btn:active { background: #3f3f46; }
+.retro-btn.vital {
+    background: var(--flannel-red);
+    border-color: #ef4444;
+    color: #ffffff;
+}
+.retro-btn.vital:active { background: #b91c1c; }
+
+/* --- COMPACT DOSSIER FOLDER --- */
+.flip-card {
+    perspective: 1000px;
+    width: 100%;
+    height: 280px;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.flip-card.flipped .card-inner { transform: rotateY(180deg); }
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 4px;
+}
+
+.card-front {
+    background: #7c2d12;
+    border: 2px solid #9a3412;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.file-tab {
+    background: #9a3412;
+    color: #ffedd5;
+    font-family: 'Special Elite', cursive;
+    font-size: 0.65rem;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px 4px 0 0;
+}
+
+.folder-content {
+    background: #ddc3a5;
+    height: calc(100% - 20px);
+    border-radius: 0 4px 4px 4px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    border: 1px solid #b1977a;
+}
+
+.ink-stamp {
+    border: 3px double #b91c1c;
+    color: #b91c1c;
+    padding: 4px 12px;
+    font-family: 'Special Elite', cursive;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transform: rotate(-8deg);
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.folder-content h2 {
+    font-family: 'Special Elite', cursive;
+    color: #27272a;
+    font-size: 1.3rem;
+    text-align: center;
+    margin-top: 40px;
+    line-height: 1.3;
+}
+
+.click-instruction {
+    font-size: 0.7rem;
+    color: #78350f;
+    font-family: 'Special Elite', cursive;
+}
+
+.card-back {
+    background: #27272a;
+    border: 2px solid var(--flannel-red);
+    transform: rotateY(180deg);
+    padding: 10px;
+}
+
+.journal-paper {
+    background: var(--parchment);
+    color: #1c1917;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    border-left: 4px double #ef4444;
+}
+
+.journal-paper label {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.7rem;
+    margin-bottom: 6px;
+    color: #7f1d1d;
+    font-weight: bold;
+}
+
+.journal-paper textarea {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    resize: none;
+    outline: none;
+    font-family: 'Special Elite', cursive;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #1c1917;
+    border-bottom: 1px dashed rgba(0,0,0,0.15);
+}
+
+.journal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font-family: 'Special Elite', cursive;
+    font-size: 0.8rem;
+}
+
+.retro-btn.mini {
+    width: auto;
+    padding: 4px 12px;
+    font-size: 0.65rem;
+    background: #09090b;
+    border: none;
+}

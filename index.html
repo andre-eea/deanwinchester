@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dean's Hunting Journal & Roadhouse Terminal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Vollkorn:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="sigil-container">
+        <svg class="background-sigil" viewBox="0 0 100 100">
+            <path d="M50 5 L63 38 L95 38 L69 59 L79 92 L50 72 L21 92 L31 59 L5 38 L37 38 Z" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+            <circle cx="50" cy="53" r="18" fill="none" stroke="#b91c1c" stroke-width="1.5"/>
+            <path d="M50 35 L50 71 M32 53 L68 53" stroke="#b91c1c" stroke-width="1" opacity="0.7"/>
+        </svg>
+    </div>
+
+    <header>
+        <div class="bunker-tag">MEN OF LETTERS // BUNKER ARCHIVE</div>
+        <h1>WINCHESTER'S ROAD LOG</h1>
+        <p class="tagline">"Saving people, hunting things. The family business."</p>
+    </header>
+
+    <main class="wrapper">
+        
+        <section class="deck-container">
+            <div class="tape-info">
+                <span class="tape-title">⚡ METALLICA — SOME KIND OF MONSTER</span>
+                <span class="tape-sub" id="tape-status">STOPPED</span>
+            </div>
+            <div class="cassette">
+                <div class="window">
+                    <div class="spindle" id="left-spindle"></div>
+                    <div class="spindle" id="right-spindle"></div>
+                </div>
+            </div>
+            <div class="deck-controls">
+                <button id="tape-btn" class="retro-btn">Load Cassette</button>
+            </div>
+        </section>
+
+        <section class="game-board">
+            <div class="salt-barrier">
+                <div class="hud">
+                    <div class="hud-item">KILLS: <span id="score-val">0</span></div>
+                    <div class="hud-item">BATTERY: <span id="timer-val">30</span>%</div>
+                </div>
+                
+                <div id="hunting-ground">
+                    <div id="tap-prompt">TAP TO START THE METERS</div>
+                </div>
+            </div>
+            
+            <div id="game-feedback">Keep your hand on the shotgun. Watch for black smoke.</div>
+            <button id="action-btn" class="retro-btn vital">Start Hunt</button>
+        </section>
+
+        <section class="bestiary-container">
+            <h3 class="section-title">FIELD INTEL TARGETS</h3>
+            <div class="bestiary-grid">
+                <div class="bestiary-item">
+                    <div class="mini-icon icon-demon"></div>
+                    <div><strong>Demon:</strong> Smite for +15 pts</div>
+                </div>
+                <div class="bestiary-item">
+                    <div class="mini-icon icon-pie"></div>
+                    <div><strong>Fresh Pie:</strong> Dean's Favorite! +40 pts</div>
+                </div>
+                <div class="bestiary-item">
+                    <div class="mini-icon icon-leech"></div>
+                    <div><strong>Leviathan:</strong> DO NOT TOUCH! -30 pts</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="flip-card" id="intel-card">
+            <div class="card-inner">
+                
+                <div class="card-front" id="card-front-trigger">
+                    <div class="file-tab">CASE_FILE: 0502</div>
+                    <div class="folder-content">
+                        <div class="ink-stamp DEAN-STAMP">DEAN APPROVED</div>
+                        <h2>HUNTER'S BIRTHDAY DOSSIER</h2>
+                        <p class="click-instruction">▼ BREAK SEAL TO WRITE NOTE ▼</p>
+                    </div>
+                </div>
+                
+                <div class="card-back">
+                    <div class="journal-paper">
+                        <label for="bday-note">A NOTE IN THE IMPALA LOGBOOK:</label>
+                        <textarea id="bday-note" placeholder="happy birthday my dear brother, i hope you have the most wonderful day ever!! you've been so amazing and words can't say how grateful i am that i have met you. you're finally 15!!!! AUHHHH you're growing up so fast my heart hurtd. on a serious note, please, never let someone take you for granted or speak down about you, because their words are not true. your true people will love you just as you are and you are an amazing and sweet soul. it may not seem like it, and i get your struggles sometimes, which is why i'm extremely proud of you when you get through the worst moments. you are brave and strong, and i love you so much."></textarea>
+                        <div class="journal-footer">
+                            <span>— Cher.</span>
+                            <button id="card-back-trigger" class="retro-btn mini">Close Journal</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
